@@ -3,3 +3,7 @@ memories = false
 
 [tui]
 status_line = ["context-remaining", "thread-title", "model-with-reasoning", "current-dir"]
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3

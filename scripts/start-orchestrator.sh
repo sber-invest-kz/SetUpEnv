@@ -41,4 +41,4 @@ if [[ -n "$existing" ]]; then
 fi
 
 "$orca_cli" terminal create --worktree "path:$workspace" --title Orchestrator \
-    --command 'if [ -f ./.env ]; then set -a; . ./.env; set +a; fi; codex "You are the LocalSber Orchestrator. Set this thread title to Orchestrator if the title tool is available. Read AGENTS.md and the Orchestrator workflow in setup.md. Use the task-tracker skill and the shared tracker as the source of truth and verify access before creating or claiming tasks. Confirm readiness and wait for the next instruction."'
+    --command 'if [ -f ./.env ]; then set -a; . ./.env; set +a; fi; if [ -z "${TASK_TRACKER_TOKEN:-}" ] && [ -t 0 ]; then read -rs -p "Task Tracker token (Enter to skip): " TASK_TRACKER_TOKEN; printf "\n"; export TASK_TRACKER_TOKEN; fi; codex "You are the LocalSber Orchestrator. Set this thread title to Orchestrator if the title tool is available. Read AGENTS.md and the Orchestrator workflow in setup.md. Use the task-tracker skill and the shared tracker as the source of truth and verify access before creating or claiming tasks. Confirm readiness and wait for the next instruction."'

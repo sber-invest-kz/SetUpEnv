@@ -2,3 +2,4 @@
 
 /deploy/
 /.env
+/repository-policies.local.md

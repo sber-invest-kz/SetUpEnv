@@ -5,7 +5,7 @@ description: Operate the shared LocalSber Task Tracker when creating or claiming
 
 # LocalSber Task Tracker
 
-Use the tracker as the source of truth for task records. The workspace root `example.env` describes the client settings. The Orca launcher exports them from the root `.env`. If working from another terminal, load that trusted local file using `set -a; . ./.env; set +a` from the workspace root. Check access before creating or claiming work. Never copy tracker or lease tokens into records or handoffs.
+Use the tracker as the source of truth for task records. The Orca launcher loads the URL and owner from the root `.env`. Inject `TASK_TRACKER_TOKEN` into the session environment. Check access before creating or claiming work. Handle claim responses in the calling process without printing, saving, or sharing the lease token. Keep both token values out of task records, attachments, and handoffs.
 
 Use the bundled [tracker client](scripts/tracker.py) with Python 3. From the workspace root:
 
