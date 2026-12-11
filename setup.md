@@ -101,6 +101,8 @@ The Orchestrator uses the [Task Tracker](https://github.com/sber-invest-kz/task_
 
 For Orca launches, copy `example.env` to `.env` at the LocalSber root on first setup and fill in the tracker URL and a distinct owner name. The launcher loads these settings before starting Codex. Supply `TASK_TRACKER_TOKEN` through the launcher environment from your credential store or an interactive prompt. Keep the tracker and lease token values out of workspace files and logs. Restart the Orchestrator session after changing client settings.
 
+For Test environment checks, fill in the Sber-Invest Test account variables in the same `.env` from Bitwarden. The account list and rules are in [qa/test-accounts.md](qa/test-accounts.md). The launcher exports them to the agent session, so health-check and the Playwright suites read them from the environment.
+
 Register every task and subtask in the tracker. Use the four-digit ID it returns and include the issuer, project, scope, acceptance criteria, and dependencies. Use the parent ID for subtasks.
 
 Record assignments, branch and checkout details, file scopes, decisions, blockers, issues and their resolutions, verification, handoffs, results, and acceptance in the tracker. Upload task files such as PNGs, screenshots, and design exports as tracker attachments. Record external references such as Figma frames and pull requests as links in the tracker.
